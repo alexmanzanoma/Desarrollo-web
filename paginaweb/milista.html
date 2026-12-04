@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Lista - Metfly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="contenedor">
+            <a href="index.html" class="logo">Metfly</a>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="index.html#catalogo">Películas</a>
+                <a href="milista.html" id="milista" class="activo">Mi Lista</a>
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="#" id="logout" onclick="simularLogout(event)">Cerrar sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor contenedor-pagina-interna" x-data="misRegistros" x-init="cargar()">
+        <div class="encabezado-seccion">
+            <h1>Mi Lista</h1>
+            <p class="subtitulo-seccion">Películas guardadas exclusivamente en tu cuenta de <strong class="texto-destacado-rojo" x-text="perfil.usuario || 'usuario'"></strong>.</p>
+        </div>
+
+        <p x-show="cargando">Cargando tus películas guardadas...</p>
+        <p x-show="error" x-text="error" class="mensaje-error"></p>
+
+        <div class="estado-vacio" x-show="!cargando && registros.length === 0 && !error">
+            <h3>Aún no tienes películas en tu lista</h3>
+            <p>Explora el catálogo y guarda tus películas favoritas.</p>
+            <a href="index.html" class="btn-explorar">Ir al Catálogo</a>
+        </div>
+
+        <div class="grid-registros" x-show="!cargando && registros.length > 0">
+            <template x-for="item in registros" :key="item._id">
+                <article class="tarjeta-registro">
+                    <div>
+                        <img :src="item.poster || 'https://via.placeholder.com/500x750?text=Sin+Poster'" :alt="item.titulo">
+                        <div class="info-registro">
+                            <h3 x-text="item.titulo"></h3>
+                            <div class="calificacion" x-show="item.calificacion">★ <span x-text="item.calificacion"></span> / 5</div>
+                            <p class="comentario" x-show="item.comentario" x-text="item.comentario"></p>
+                        </div>
+                    </div>
+                    <div class="acciones-tarjeta">
+                        <button class="btn-eliminar" @click="eliminarRegistro(item._id)">Quitar de mi lista</button>
+                    </div>
+                </article>
+            </template>
+        </div>
+    </main>
+
+</body>
+</html>
